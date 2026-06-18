@@ -62,16 +62,6 @@ async function sendToRslint(kind: string, data: any): Promise<any> {
         errorCount: 0,
         fileCount: data.files?.length || 0,
         ruleCount: 0,
-        duration: '0ms',
-      };
-
-    case 'applyFixes':
-      // Simulate apply fixes response
-      return {
-        fixedContent: [data.fileContent],
-        wasFixed: false,
-        appliedCount: 0,
-        unappliedCount: data.diagnostics?.length || 0,
       };
 
     case 'exit':

@@ -3,8 +3,6 @@ import {
   LintOptions,
   LintResponse,
   RSLintService,
-  ApplyFixesRequest,
-  ApplyFixesResponse,
   GetAstInfoRequest,
   GetAstInfoResponse,
 } from './service.js';
@@ -22,6 +20,16 @@ export {
   unicornPlugin,
   jsxA11yPlugin,
 } from './configs/index.js';
+
+// The ESLint-style programmatic API (issue #1106).
+export { Rslint } from './rslint.js';
+export type {
+  RslintOptions,
+  LintResult,
+  LintMessage,
+  LintSuggestion,
+  LintMessageFix,
+} from './rslint.js';
 
 // Export the main RSLintService class for direct usage
 export { RSLintService } from './service.js';
@@ -41,16 +49,6 @@ export async function lint(options: LintOptions): Promise<LintResponse> {
   return result;
 }
 
-// Convenience function for applying fixes
-export async function applyFixes(
-  options: ApplyFixesRequest,
-): Promise<ApplyFixesResponse> {
-  const service = new RSLintService(new NodeRslintService());
-  const result = await service.applyFixes(options);
-  await service.close();
-  return result;
-}
-
 // Convenience function for getting AST info
 export async function getAstInfo(
   options: GetAstInfoRequest,
@@ -66,10 +64,6 @@ export {
   type Diagnostic,
   type LintOptions,
   type LintResponse,
-  type ApplyFixesRequest,
-  type ApplyFixesResponse,
-  type LanguageOptions,
-  type ParserOptions,
   type RSlintOptions,
   type RslintServiceInterface,
   // AST Info types

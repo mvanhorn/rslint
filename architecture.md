@@ -342,7 +342,7 @@ Important behavior differences by integration:
 - **CLI**: can rerun lint and fix for multiple passes
 - **LSP quick fix**: returns direct text edits for one diagnostic
 - **LSP fix-all**: runs repeated lint-fix cycles, then returns one whole-document replacement edit
-- **API**: returns fix metadata to the caller and also exposes `applyFixes`
+- **API**: `lint({ fix: true })` applies fixes in a single pass and returns the fixed source per file in `output` (the JS side persists it via `Rslint.outputFixes`). There is no separate `applyFixes`, and—unlike the CLI—it does not re-lint across passes.
 
 ## 8. Configuration & Directives
 
